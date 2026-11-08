@@ -16,10 +16,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Controllers\" />
     <Folder Include="API\" />
-    <Folder Include="Repositories\" />
-    <Folder Include="Services\SInterface\" />
   </ItemGroup>
 
 </Project>
