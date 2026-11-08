@@ -1,7 +1,20 @@
 using Microsoft.EntityFrameworkCore;
 using Sis_Gest_Sali_Echip_Backend.Data;
+using Sis_Gest_Sali_Echip_Backend.Repositories.Implementation;
+using Sis_Gest_Sali_Echip_Backend.Repositories.Interface;
+using Sis_Gest_Sali_Echip_Backend.Services.SInterface;
+using Sis_Gest_Sali_Echip_Backend.Services;
+using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
+
+
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
+    });
+
 
 // Add services to the container.
 
@@ -25,6 +38,9 @@ builder.Services.AddCors(options =>
               .AllowAnyMethod();
     });
 });
+
+builder.Services.AddScoped<IRoomRepository, RoomRepository>();
+builder.Services.AddScoped<IRoomService, RoomService>();
 
 
 var app = builder.Build();
