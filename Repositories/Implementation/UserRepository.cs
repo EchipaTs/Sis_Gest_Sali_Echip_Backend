@@ -86,5 +86,10 @@ namespace Sis_Gest_Sali_Echip_Backend.Repositories.Implementation
             _context.Users.Remove(user);
             await _context.SaveChangesAsync();
         }
+
+        public async Task<User?> GetByEmailAsync(string email)
+        {
+            return await UsersWithRoles().FirstOrDefaultAsync(u => u.InstitutionalEmail == email);
+        }
     }
 }
