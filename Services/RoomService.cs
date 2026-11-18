@@ -66,5 +66,16 @@ namespace Sis_Gest_Sali_Echip_Backend.Services
             if (string.IsNullOrWhiteSpace(room.Building))
                 throw new ArgumentException("Clădirea este obligatorie.");
         }
+
+        public async Task<List<Room>> SearchAsync(RoomSearchQuery query)
+        {
+            if (query.From.HasValue != query.To.HasValue)
+                throw new ArgumentException("Pentru căutarea după interval trebuie completate ambele date: De la și Până la.");
+
+            if (query.From.HasValue && query.To <= query.From)
+                throw new ArgumentException("Ora de sfârșit trebuie să fie după ora de început.");
+
+            return await _roomRepository.SearchAsync(query);
+        }
     }
 }
