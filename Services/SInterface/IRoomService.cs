@@ -9,5 +9,6 @@ namespace Sis_Gest_Sali_Echip_Backend.Services.SInterface
         Task<Room> CreateAsync(Room room);
         Task<Room?> UpdateAsync(Room room);
         Task<bool> DeleteAsync(int id);
+        Task<List<Room>> SearchAsync(RoomSearchQuery query);
     }
 }

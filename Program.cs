@@ -44,6 +44,10 @@ builder.Services.AddScoped<IRoomService, RoomService>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<IReservationRepository, ReservationRepository>();
+builder.Services.AddScoped<IReservationService, ReservationService>();
+builder.Services.AddScoped<IExamRequestRepository, ExamRequestRepository>();
+builder.Services.AddScoped<IExamRequestService, ExamRequestService>();
 
 
 var app = builder.Build();

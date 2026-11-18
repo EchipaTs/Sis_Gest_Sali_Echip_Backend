@@ -76,5 +76,20 @@ namespace Sis_Gest_Sali_Echip_Backend.Controllers
 
             return NoContent();
         }
+
+
+        [HttpGet("search")]
+        public async Task<IActionResult> Search([FromQuery] RoomSearchQuery query)
+        {
+            try
+            {
+                var rooms = await _roomService.SearchAsync(query);
+                return Ok(rooms);
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
     }
 }
