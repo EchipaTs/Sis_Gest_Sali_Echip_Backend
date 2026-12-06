@@ -48,6 +48,10 @@ builder.Services.AddScoped<IReservationRepository, ReservationRepository>();
 builder.Services.AddScoped<IReservationService, ReservationService>();
 builder.Services.AddScoped<IExamRequestRepository, ExamRequestRepository>();
 builder.Services.AddScoped<IExamRequestService, ExamRequestService>();
+builder.Services.AddScoped<IScheduleRepository, ScheduleRepository>();
+builder.Services.AddScoped<IScheduleService, ScheduleService>();
+builder.Services.AddScoped<ISemesterCalendar, SemesterCalendar>();
+builder.Services.AddScoped<IIcsBuilder, IcsBuilder>();
 
 
 var app = builder.Build();

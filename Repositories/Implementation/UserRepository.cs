@@ -47,33 +47,41 @@ namespace Sis_Gest_Sali_Echip_Backend.Repositories.Implementation
 
         public async Task ReplaceRoleAsync(User user, Teacher? teacher, SecretariatStaff? staff, GroupLeader? leader)
         {
-            // Pasul 1: ștergem rândul vechi din tabelul de rol
-            if (user.Teacher != null) _context.Teachers.Remove(user.Teacher);
-            if (user.SecretariatStaff != null) _context.SecretariatStaff.Remove(user.SecretariatStaff);
-            if (user.GroupLeader != null) _context.GroupLeaders.Remove(user.GroupLeader);
-            await _context.SaveChangesAsync();
+            try
+            {
+                
+                if (user.Teacher != null) _context.Teachers.Remove(user.Teacher);
+                if (user.SecretariatStaff != null) _context.SecretariatStaff.Remove(user.SecretariatStaff);
+                if (user.GroupLeader != null) _context.GroupLeaders.Remove(user.GroupLeader);
+                await _context.SaveChangesAsync();
 
-            user.Teacher = null;
-            user.SecretariatStaff = null;
-            user.GroupLeader = null;
+                user.Teacher = null;
+                user.SecretariatStaff = null;
+                user.GroupLeader = null;
 
-            // Pasul 2: adăugăm rândul nou, cu același UserId
-            if (teacher != null)
-            {
-                teacher.UserId = user.UserId;
-                _context.Teachers.Add(teacher);
+                
+                if (teacher != null)
+                {
+                    teacher.UserId = user.UserId;
+                    _context.Teachers.Add(teacher);
+                }
+                if (staff != null)
+                {
+                    staff.UserId = user.UserId;
+                    _context.SecretariatStaff.Add(staff);
+                }
+                if (leader != null)
+                {
+                    leader.UserId = user.UserId;
+                    _context.GroupLeaders.Add(leader);
+                }
+                await _context.SaveChangesAsync();
             }
-            if (staff != null)
+            catch (DbUpdateException)
             {
-                staff.UserId = user.UserId;
-                _context.SecretariatStaff.Add(staff);
+                throw new ArgumentException(
+                    "Rolul nu poate fi schimbat: utilizatorul are cereri de examen revizuite sau alte înregistrări legate de rolul actual.");
             }
-            if (leader != null)
-            {
-                leader.UserId = user.UserId;
-                _context.GroupLeaders.Add(leader);
-            }
-            await _context.SaveChangesAsync();
         }
 
         public async Task SaveChangesAsync()

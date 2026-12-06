@@ -10,5 +10,7 @@ namespace Sis_Gest_Sali_Echip_Backend.Repositories.Interface
         Task<Room> UpdateAsync(Room room);
         Task DeleteAsync(Room room);
         Task<List<Room>> SearchAsync(RoomSearchQuery query);
+
+        Task<Room?> GetByNameAsync(string name);
     }
 }

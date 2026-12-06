@@ -25,6 +25,8 @@ public class ApplicationDbContext : DbContext
     public DbSet<Reservation> Reservations { get; set; }
     public DbSet<ExamRequest> ExamRequests { get; set; }
 
+    public DbSet<ScheduleEntry> ScheduleEntries { get; set; }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);

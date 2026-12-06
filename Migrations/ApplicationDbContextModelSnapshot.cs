@@ -256,6 +256,46 @@ namespace Sis_Gest_Sali_Echip_Backend.Migrations
                     b.ToTable("RoomFeatures");
                 });
 
+            modelBuilder.Entity("Sis_Gest_Sali_Echip_Backend.Models.ScheduleEntry", b =>
+                {
+                    b.Property<int>("ScheduleEntryId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ScheduleEntryId"));
+
+                    b.Property<TimeSpan>("EndTime")
+                        .HasColumnType("time");
+
+                    b.Property<int>("RoomId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Semester")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<TimeSpan>("StartTime")
+                        .HasColumnType("time");
+
+                    b.Property<string>("Subject")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("TeacherUserId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("WeekDay")
+                        .HasColumnType("int");
+
+                    b.HasKey("ScheduleEntryId");
+
+                    b.HasIndex("RoomId");
+
+                    b.HasIndex("TeacherUserId");
+
+                    b.ToTable("ScheduleEntries");
+                });
+
             modelBuilder.Entity("Sis_Gest_Sali_Echip_Backend.Models.SecretariatStaff", b =>
                 {
                     b.Property<int>("UserId")
@@ -426,6 +466,25 @@ namespace Sis_Gest_Sali_Echip_Backend.Migrations
                     b.Navigation("Feature");
 
                     b.Navigation("Room");
+                });
+
+            modelBuilder.Entity("Sis_Gest_Sali_Echip_Backend.Models.ScheduleEntry", b =>
+                {
+                    b.HasOne("Sis_Gest_Sali_Echip_Backend.Models.Room", "Room")
+                        .WithMany()
+                        .HasForeignKey("RoomId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Sis_Gest_Sali_Echip_Backend.Models.Teacher", "Teacher")
+                        .WithMany()
+                        .HasForeignKey("TeacherUserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Room");
+
+                    b.Navigation("Teacher");
                 });
 
             modelBuilder.Entity("Sis_Gest_Sali_Echip_Backend.Models.SecretariatStaff", b =>

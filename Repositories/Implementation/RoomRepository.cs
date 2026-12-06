@@ -86,6 +86,12 @@ namespace Sis_Gest_Sali_Echip_Backend.Repositories.Implementation
             return await query.OrderBy(r => r.Building).ThenBy(r => r.Capacity).ToListAsync();
         }
 
+        public async Task<Room?> GetByNameAsync(string name)
+        {
+            return await _context.Rooms
+                .Include(r => r.Resource)
+                .FirstOrDefaultAsync(r => r.Resource.Name == name);
+        }
 
     }
 }
