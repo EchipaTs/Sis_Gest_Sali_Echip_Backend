@@ -25,4 +25,6 @@
         string? Department,
         string? Office,
         string? GroupCode);
+
+    public record ChangePasswordRequest(int RequestedByUserId, string NewPassword);
 }

@@ -136,6 +136,9 @@ namespace Sis_Gest_Sali_Echip_Backend.Services
                         GroupCode = Required(groupCode, "Grupa este obligatorie pentru șeful de grupă.")
                     };
                     break;
+
+                case UserRole.Admin:
+                    break;
             }
         }
 
@@ -155,6 +158,9 @@ namespace Sis_Gest_Sali_Echip_Backend.Services
                 case UserRole.GroupLeader when user.GroupLeader != null:
                     user.GroupLeader.GroupCode = Required(groupCode, "Grupa este obligatorie pentru șeful de grupă.");
                     break;
+
+                case UserRole.Admin:
+                     break;
             }
         }
 
@@ -193,8 +199,31 @@ namespace Sis_Gest_Sali_Echip_Backend.Services
 
         private static void ValidateRole(string role)
         {
-            if (role != UserRole.Teacher && role != UserRole.Secretariat && role != UserRole.GroupLeader)
+            var valid = new[] { UserRole.Teacher, UserRole.Secretariat, UserRole.GroupLeader, UserRole.Admin };
+            if (!valid.Contains(role))
                 throw new ArgumentException("Rolul nu este valid.");
+        }
+
+        public async Task<bool> ChangePasswordAsync(int id, ChangePasswordRequest request)
+        {
+            if (string.IsNullOrWhiteSpace(request.NewPassword) || request.NewPassword.Length < 8)
+                throw new ArgumentException("Parola trebuie să aibă cel puțin 8 caractere.");
+
+            var requester = await _userRepository.GetByIdAsync(request.RequestedByUserId);
+            if (requester == null || requester.Role != UserRole.Admin)
+                throw new ArgumentException("Doar administratorul poate schimba parola.");
+
+            var target = await _userRepository.GetByIdAsync(id);
+            if (target == null)
+                return false;
+
+            // Un admin nu poate schimba parola altui admin, dar își poate schimba propria parolă
+            if (target.Role == UserRole.Admin && target.UserId != requester.UserId)
+                throw new ArgumentException("Parola unui alt administrator nu poate fi schimbată.");
+
+            target.PasswordHash = BCrypt.Net.BCrypt.HashPassword(request.NewPassword);
+            await _userRepository.SaveChangesAsync();
+            return true;
         }
     }
 }
