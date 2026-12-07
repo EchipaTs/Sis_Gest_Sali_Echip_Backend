@@ -79,5 +79,22 @@ namespace Sis_Gest_Sali_Echip_Backend.Controllers
                 return BadRequest(ex.Message);
             }
         }
+
+        [HttpPut("{id:int}/password")]
+        public async Task<IActionResult> ChangePassword(int id, [FromBody] ChangePasswordRequest request)
+        {
+            try
+            {
+                var changed = await _userService.ChangePasswordAsync(id, request);
+                if (!changed)
+                    return NotFound($"Utilizatorul cu id-ul {id} nu a fost găsit.");
+
+                return NoContent();
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
     }
 }

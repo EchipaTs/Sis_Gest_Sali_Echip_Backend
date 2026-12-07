@@ -9,5 +9,6 @@ namespace Sis_Gest_Sali_Echip_Backend.Services.SInterface
         Task<UserResponse> CreateAsync(CreateUserRequest request);
         Task<UserResponse?> UpdateAsync(int id, UpdateUserRequest request);
         Task<bool> DeleteAsync(int id);
+        Task<bool> ChangePasswordAsync(int id, ChangePasswordRequest request);
     }
 }
