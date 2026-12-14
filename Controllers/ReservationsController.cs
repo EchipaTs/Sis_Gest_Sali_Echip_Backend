@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Sis_Gest_Sali_Echip_Backend.Models;
 using Sis_Gest_Sali_Echip_Backend.Services.SInterface;
 
@@ -6,6 +7,7 @@ namespace Sis_Gest_Sali_Echip_Backend.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize]
     public class ReservationsController : ControllerBase
     {
         private readonly IReservationService _reservationService;
@@ -39,6 +41,7 @@ namespace Sis_Gest_Sali_Echip_Backend.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = "admin,teacher,secretariat")]
         public async Task<IActionResult> Create([FromBody] CreateReservationRequest request)
         {
             try
@@ -53,6 +56,7 @@ namespace Sis_Gest_Sali_Echip_Backend.Controllers
         }
 
         [HttpPost("{id:int}/cancel")]
+        [Authorize(Roles = "admin,teacher,secretariat")]
         public async Task<IActionResult> Cancel(int id)
         {
             try

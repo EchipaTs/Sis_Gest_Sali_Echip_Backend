@@ -1,11 +1,13 @@
-﻿using System.Text;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Sis_Gest_Sali_Echip_Backend.Services.SInterface;
+using System.Text;
 
 namespace Sis_Gest_Sali_Echip_Backend.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize]
     public class ScheduleController : ControllerBase
     {
         private readonly IScheduleService _scheduleService;
@@ -16,6 +18,7 @@ namespace Sis_Gest_Sali_Echip_Backend.Controllers
         }
 
         [HttpPost("import")]
+        [Authorize(Roles = "secretariat,admin")]
         public async Task<IActionResult> Import(IFormFile file)
         {
             try

@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Sis_Gest_Sali_Echip_Backend.Models;
 using Sis_Gest_Sali_Echip_Backend.Services.SInterface;
 
@@ -16,13 +17,14 @@ namespace Sis_Gest_Sali_Echip_Backend.Controllers
         }
 
         [HttpPost("login")]
+        [AllowAnonymous]
         public async Task<IActionResult> Login([FromBody] LoginRequest request)
         {
-            var user = await _authService.LoginAsync(request);
-            if (user == null)
+            var result = await _authService.LoginAsync(request);
+            if (result == null)
                 return Unauthorized("Email sau parolă incorectă.");
 
-            return Ok(user);
+            return Ok(result);
         }
     }
 }

@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Sis_Gest_Sali_Echip_Backend.Models;
 using Sis_Gest_Sali_Echip_Backend.Services.SInterface;
@@ -7,6 +8,7 @@ namespace Sis_Gest_Sali_Echip_Backend.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize]
     public class RoomsController : ControllerBase
     {
         private readonly IRoomService _roomService;
@@ -34,6 +36,7 @@ namespace Sis_Gest_Sali_Echip_Backend.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = "secretariat,admin")]
         public async Task<IActionResult> Create([FromBody] Room room)
         {
             try
@@ -48,6 +51,7 @@ namespace Sis_Gest_Sali_Echip_Backend.Controllers
         }
 
         [HttpPut("{id:int}")]
+        [Authorize(Roles = "secretariat,admin")]
         public async Task<IActionResult> Update(int id, [FromBody] Room room)
         {
             if (id != room.ResourceId)
@@ -68,6 +72,7 @@ namespace Sis_Gest_Sali_Echip_Backend.Controllers
         }
 
         [HttpDelete("{id:int}")]
+        [Authorize(Roles = "secretariat,admin")]
         public async Task<IActionResult> Delete(int id)
         {
             var deleted = await _roomService.DeleteAsync(id);
