@@ -4,6 +4,6 @@ namespace Sis_Gest_Sali_Echip_Backend.Services.SInterface
 {
     public interface IAuthService
     {
-        Task<UserResponse?> LoginAsync(LoginRequest request);
+        Task<LoginResponse?> LoginAsync(LoginRequest request);
     }
 }

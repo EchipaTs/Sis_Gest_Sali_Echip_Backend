@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Sis_Gest_Sali_Echip_Backend.Models;
 using Sis_Gest_Sali_Echip_Backend.Services.SInterface;
 
@@ -6,6 +7,7 @@ namespace Sis_Gest_Sali_Echip_Backend.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize(Roles = "secretariat,admin")]
     public class UsersController : ControllerBase
     {
         private readonly IUserService _userService;
@@ -81,6 +83,7 @@ namespace Sis_Gest_Sali_Echip_Backend.Controllers
         }
 
         [HttpPut("{id:int}/password")]
+        [Authorize(Roles = "admin")]
         public async Task<IActionResult> ChangePassword(int id, [FromBody] ChangePasswordRequest request)
         {
             try

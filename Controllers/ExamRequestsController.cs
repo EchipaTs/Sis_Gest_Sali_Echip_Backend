@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Sis_Gest_Sali_Echip_Backend.Models;
 using Sis_Gest_Sali_Echip_Backend.Services.SInterface;
 
@@ -6,6 +7,7 @@ namespace Sis_Gest_Sali_Echip_Backend.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize]
     public class ExamRequestsController : ControllerBase
     {
         private readonly IExamRequestService _examRequestService;
@@ -32,6 +34,7 @@ namespace Sis_Gest_Sali_Echip_Backend.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = "group_leader")]
         public async Task<IActionResult> Create([FromBody] CreateExamRequestRequest request)
         {
             try
@@ -46,6 +49,7 @@ namespace Sis_Gest_Sali_Echip_Backend.Controllers
         }
 
         [HttpPost("{id:int}/review")]
+        [Authorize(Roles = "admin,secretariat")]
         public async Task<IActionResult> Review(int id, [FromBody] ReviewExamRequestRequest review)
         {
             try
