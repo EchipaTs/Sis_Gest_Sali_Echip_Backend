@@ -93,8 +93,8 @@ Răspunsuri: `401` lipsește tokenul sau e invalid, `403` rolul nu are voie.
 | GET, POST | `/api/Reservations` | teacher, secretariat |
 | POST | `/api/Reservations/{id}/cancel` | teacher, secretariat |
 | POST | `/api/ExamRequests` | group_leader |
-| POST | `/api/ExamRequests/{id}/review` | secretariat |
-| POST | `/api/Schedule/import` | secretariat |
+| POST | `/api/ExamRequests/{id}/review` | admin, secretariat |
+| POST | `/api/Schedule/import` | admin, secretariat |
 | GET | `/api/Schedule/ics/teacher/{userId}?semester=` | orice utilizator logat |
 | GET | `/api/Schedule/ics/room/{roomId}?semester=` | orice utilizator logat |
 
